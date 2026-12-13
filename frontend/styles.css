@@ -681,7 +681,7 @@ button:hover{
     border: 8px solid #c53030;
     color: white;
     background-color: #1b1b1b;
-    position: absolute;
+    position: fixed;
     left: 20vw;
     top: 20vh;
     box-sizing: border-box;
