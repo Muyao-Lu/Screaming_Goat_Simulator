@@ -7,7 +7,7 @@ const kaboom_time = 5000;
 const friction = 0.05;
 const bot_data_step_size = 100;
 
-const backend_url = "backend-lovat-iota-46.vercel.app";
+const backend_url = "https://backend-lovat-iota-46.vercel.app";
 
 export function getRaceLength(){
     return race_length;
