@@ -233,7 +233,7 @@ function interpretNoiseData(noise_data_max){
         let noise_normalized = Math.max(0, (noise_data_max - background_noise_average)/(1 - Math.min(0.999, background_noise_average)));
         player_velocity *= (1-getFriction());
         if (! kaboom){
-            player_velocity += accelerationFromNoise(noise_normalized * 1.5);
+            player_velocity += accelerationFromNoise(noise_normalized) * 1.5;
         }
         else{
             player_velocity += accelerationFromNoise(noise_normalized)

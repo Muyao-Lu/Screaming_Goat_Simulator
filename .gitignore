@@ -2,3 +2,5 @@
 .venv/
 frontend/assets/sounds-raw
 backend/.env
+frontend/game.zip
+frontend/game_patch_1.zip
