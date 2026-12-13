@@ -239,12 +239,12 @@ function interpretNoiseData(noise_data_max){
             player_velocity += accelerationFromNoise(noise_normalized)
         }
         
-        updateNoiseBar(noise_data_max, kaboom);
+        updateNoiseBar(noise_data_max, kaboom, simulation);
         updatePlayerRace();
         updateBotRace();
     }
     else if (simulation){
-        
+        updateNoiseBar(noise_data_max, kaboom, simulation);
         updatePlayerSimulation();
         updateBotSimulation();
     }

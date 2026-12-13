@@ -72,6 +72,8 @@ const race_prepare = document.querySelector("#race-prepare");
 const race_load = document.querySelector("#race-load");
 const race = document.querySelector("#race");
 
+const race_button = document.querySelector("#opponent-selector-confirm");
+
 const race_result_box = document.querySelector("#race-result-popup");
 const race_result_background = document.querySelector("#race-result-overlay");
 const race_result = document.querySelector("#race-result");
@@ -94,13 +96,17 @@ const statistics_window = document.querySelector("#player-statistics");
 const statistics_enter = document.querySelector("#header-navigation-stats");   
 const statistics_leave = document.querySelector("#statistics-home");
 
+const intro = document.querySelector("#intro");
+const intro_slides = document.querySelectorAll(".intro-screen");
+
 const ready_beep = new Audio("./assets/ready-states/ready.mp3");
 const go_beep = new Audio("./assets/ready-states/go.mp3");
 const select_click = new Audio("./assets/opponents/opponent_select.mp3");
 const deselect_click = new Audio("./assets/opponents/opponent_deselect.mp3");
-// const background_music = new Audio("./assets/background.wav");
-// background_music.loop = true;
-// background_music.volume = 0.07
+
+const loading_music = new Audio("./assets/background.wav");
+loading_music.loop = true;
+loading_music.volume = 0.07
 
 
 function choice(arr){
@@ -165,6 +171,7 @@ export function createBotProfile(key){
             bot_profile.classList.remove("active");
         }
         else{
+            race_button.scrollIntoView({behavior: "smooth"});
             select_click.play();
             setBotOpponent(key);
             for (let item of document.querySelectorAll(".opponent-choice")){
@@ -185,8 +192,24 @@ export function updateMultiplayerBotProfile(duration, time_saved){
 
 export function loadStatistics(time, losses, wins){
     statistics_time.textContent = time;
+    statistics_time.classList.add("positive");
     statistics_losses.textContent = losses;
+    if (losses > 0){
+        statistics_losses.classList.add("negative");
+    }
+    else{
+        statistics_losses.classList.remove("negative");
+    }
+    
     statistics_wins.textContent = wins;
+
+    if (wins > 0){
+        statistics_wins.classList.add("positive");
+    }
+    else{
+        statistics_wins.classList.remove("positive");
+    }
+    
     statistics_win_loss.textContent = (wins/losses).toFixed(2);
 }
 
@@ -317,7 +340,7 @@ export function beginRaceCountdownVisual(ready_state){
     
 }
 
-export function updateNoiseBar(noise, kaboom){
+export function updateNoiseBar(noise, kaboom, simulation){
     let bars = Math.min(Math.round(noise * 10), 10);
     for (let bar of noise_bars){
         bar.classList.remove("active");
@@ -326,14 +349,21 @@ export function updateNoiseBar(noise, kaboom){
     for (let i = 0; i< bars; i++){
         noise_bars[i].classList.add("active");
     }
-    if (! kaboom){
-        noise_text.textContent = sound_tiers[bars];
-        
+
+    if (!simulation){
+        if (! kaboom){
+            noise_text.textContent = sound_tiers[bars];
+            
+        }
+        else{
+            noise_text.textContent = "KABOOM"
+            
+        }
     }
     else{
-        noise_text.textContent = "KABOOM"
-        
+        noise_text.textContent = "Simulation. Using pre-recorded noise";
     }
+    
     
 }
 
@@ -428,27 +458,25 @@ for (let bot of Object.keys(bot_data)){
 
 try{
     if (! localStorage.getItem("screaming-goat-onboarded")){
-        activateTooltip(`
-            <h1> Welcome to Formu-baah one</h1>
-            <hr>
-            <p>The louder you are, the faster you move. The only game where your screaming little brother might actually beat you...</p>
-            <hr>
-            <p style="text-align: center; color: #c53030">This game is mic controlled. Make sure your mic volume is set to 100!</p>
-            <p style="text-align: center">Click Anywhere to begin</p>
-        `);
+        loading_music.play();
+        intro.classList.add("active");
+        for (let node of intro_slides){
+            node.classList.add("active");
+            node.addEventListener("click", ()=>{node.classList.remove("active")});
+        }
+        intro_slides[0].addEventListener("click", ()=>{intro.classList.remove("active"); loading_music.pause();});
         localStorage.setItem("screaming-goat-onboarded", true);
 
     }
 }
 catch{
-    activateTooltip(`
-            <h1> Welcome to Formu-baah one</h1>
-            <hr>
-            <p>The louder you are, the faster you move. The only game where your screaming little brother might actually beat you...</p>
-            <hr>
-            <p style="text-align: center; color: #c53030">This game is mic controlled. Make sure your mic volume is set to 100!</p>
-            <p style="text-align: center">Click Anywhere to begin</p>
-        `);
+    loading_music.play();
+    intro.classList.add("active");
+    for (let node of intro_slides){
+        node.classList.add("active");
+        node.addEventListener("click", ()=>{node.classList.remove("active")});
+    }
+    intro_slides[0].addEventListener("click", ()=>{intro.classList.remove("active"); loading_music.pause();});
 }
 
 function showStatistics(){
@@ -463,6 +491,5 @@ function hideStatistics(){
 home_button.addEventListener("click", endRaceVisual);
 statistics_enter.addEventListener("click", showStatistics)
 statistics_leave.addEventListener("click", hideStatistics)
-// background_music.play()
 
 

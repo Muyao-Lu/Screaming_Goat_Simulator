@@ -1,16 +1,42 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Screaming Goat Simulator</title>
+        <title>Formu-baah 1</title>
         <link rel="stylesheet" href="styles.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
+        <div id="intro">
+            <div class="intro-screen" id="intro-screen-4">
+                <h1>Have a race you're proud of? Send it to the <em>Goat Arena</em> after you finish!</h1>
+                <h1>Race other people's best races</h1>
+                <h1>May the best goat win...</h1>
+                <h2 class="intro-click-prompt">Click to continue</h2>
+            </div>
+            <div class="intro-screen" id="intro-screen-2">
+                <h1>The louder you go, the faster you move</h1>
+                <h1>Hit <em>left shift</em> while racing for a special bonus</h1>
+                <h2 class="intro-click-prompt">Click to continue</h2>
+            </div>
+            <div class="intro-screen" id="intro-screen-3">
+                <h1>The only game that your screaming baby brother can beat you at</h1>
+                <h2 class="intro-click-prompt">Click to continue</h2>
+            </div>
+            
+            <div class="intro-screen" id="intro-screen-1">
+                <h1>Welcome to Formu-baah 1</h1>
+                <h2 class="intro-click-prompt">Click to continue</h2>
+            </div>
+            <img src="./assets/goat/wise-goat.png" id="corner-goat-1" class="intro-goat">
+            <img src="./assets/goat/win-goat-prize-right.png" class="intro-goat" id="corner-goat-2">
+            
+        </div>
+        
         <nav>
             
             <div id="header-text">
                 <h1>
-                    GoatRacer
+                    Formu-baah 1
                 </h1>
                 <h3 id="header-text-splash">
                 </h3>
@@ -23,10 +49,10 @@
         <main>
             <div id="player-statistics">
                 <h2>Your Statistics - Champion run</h2>
-                <p id="statistics-time">Time: <span></span>s</p>
-                <p id="statistics-wins">Wins in the Arena: <span></span></p>
-                <p id="statistics-losses">Losses in the Arena: <span></span></p>
-                <p id="statistics-win-loss">Win-Loss Ratio: <span></span></p>
+                <p id="statistics-time">Time: <span>No saved race!</span>s</p>
+                <p id="statistics-wins">Wins in the Arena: <span>No saved race!</span></p>
+                <p id="statistics-losses">Losses in the Arena: <span>No saved race!</span></p>
+                <p id="statistics-win-loss">Win-Loss Ratio: <span>No saved race!</span></p>
                 <button id="statistics-home">Home</button>
             </div>
             <div id="tooltip" class="inactive">
@@ -83,7 +109,7 @@
 
                     </div>
                     
-                    <img class="race-player" id="race-player-you" src="assets/goat/goat.png">
+                    <img class="race-player" id="race-player-you" src="assets/goat/you-goat.png">
                     <img class="race-player" id="race-player-other" src="assets/goat/goat.png">
                 </div>
                 <div id="race-bottom-bar">
@@ -96,7 +122,7 @@
                             <h2>1</h2>
                         </div>
                         <div id="race-volume-container">
-                            <p id="race-volume-name-indicator">Volume: <span>A tad bit quiet</span></p>
+                            <p id="race-volume-name-indicator">Volume: <span></span></p>
                             <div id="race-volume-bar">
                                 <div class="race-stats-volume" id="race-stats-volume-1"></div>
                                 <div class="race-stats-volume" id="race-stats-volume-2"></div>

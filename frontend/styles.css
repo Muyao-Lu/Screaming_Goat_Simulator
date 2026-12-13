@@ -220,6 +220,7 @@ hr{
     display: flex;
     padding: 5px;
     justify-content: space-around;
+    background-color: #1b1b1b;  
     
 
 }
@@ -278,7 +279,7 @@ hr{
     height: 30vmin;
     display: flex;
     animation-fill-mode: forwards;
-    z-index: 100;
+    z-index: 500;
     
 }
 
@@ -694,6 +695,7 @@ button:hover{
     text-align: center;
     font-size: var(--text-huge);
     margin-bottom: 5%;
+    margin-top: 5%;
 }
 
 #player-statistics p{
@@ -701,6 +703,14 @@ button:hover{
     margin: 0;
     position: relative;
     left: 20px;
+}
+
+#player-statistics p span.positive{
+    color: #30c53a;
+}
+
+#player-statistics p span.negative{
+    color: #c53030;
 }
 
 #statistics-home{
@@ -712,3 +722,72 @@ button:hover{
     box-sizing: border-box;
     margin: 10% 10% 10px 10%;
 }
+
+#intro{
+    position: fixed;
+    z-index: 1000;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+}
+
+#intro.active{
+    display: block;
+}
+
+.intro-screen{
+    width: 100vw;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    display: none;
+    position: fixed;
+    background-color: #000;
+
+}
+
+.intro-screen.active{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.intro-screen h1{
+    text-align: center; 
+    font-size: var(--text-huge);
+    margin: 5%;
+}
+
+.intro-screen .intro-click-prompt{
+    font-size: var(--text-large);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes turn{
+    from{transform: rotate(0deg);}
+    25%{transform: rotate(-10deg);}
+    50%{transform: rotate(0deg);}
+    75%{transform: rotate(10deg);}
+    to{transform: rotate(0deg);}
+}
+
+.intro-goat{
+    width: 20vmin;
+    height: 20vmin;
+    animation: turn 0.5s steps(5) infinite;
+    position: fixed;
+    z-index: 2000;
+}
+
+#corner-goat-1{
+
+    left: 0;
+    bottom: 0;
+}
+
+#corner-goat-2{
+    right: 0;
+    bottom: 0;
+}
+
