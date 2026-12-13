@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Screaming Goat Simulator</title>
+        <link rel="stylesheet" href="styles.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <nav>
+            
+            <div id="header-text">
+                <h1>
+                    GoatRacer
+                </h1>
+                <h3 id="header-text-splash">
+                </h3>
+            </div>
+            <div id="header-navigation">
+                <button id="header-navigation-stats">Your Arena Statistics</button>
+            </div>
+        </nav>
+
+        <main>
+            <div id="player-statistics">
+                <h2>Your Statistics - Champion run</h2>
+                <p id="statistics-time">Time: <span></span>s</p>
+                <p id="statistics-wins">Wins in the Arena: <span></span></p>
+                <p id="statistics-losses">Losses in the Arena: <span></span></p>
+                <p id="statistics-win-loss">Win-Loss Ratio: <span></span></p>
+                <button id="statistics-home">Home</button>
+            </div>
+            <div id="tooltip" class="inactive">
+                <img src="./assets/goat/wise-goat.png">
+                <div></div>
+            </div>
+            <div id="race-prepare" class="active">
+                <h2 id="opponent-selector-prompt">Choose your Opponent</h2>
+                <div id="opponent-selector">
+
+                </div>
+
+                <button id="opponent-selector-confirm">Begin Race</button>
+            </div>
+            <div id="race-load">
+                <h1>Loading</h1>
+                <img id="race-load-goat" src="assets/goat/goat.png">
+            </div>
+            <div id="race">
+                <div id="kaboom-effect-text">
+                    Kaboom.
+                </div>
+                <div id="race-result-overlay">
+
+                </div>
+                <div id="race-result-popup">
+                    <h2>You <span id="race-result"></span></h2>
+                    <div id="race-result-popup-body">
+                        <img>
+                        <div id="race-result-popup-stats">
+                            <p id="slogan"></p>
+                            <p id="gap">Gap (%): <span></span></p>
+                            <p id="distance">Gap (m): <span></span></p>
+                            <p id="time">Time: <span></span></p>
+                        </div>
+                    </div>
+
+                    <button id="race-save" class="disabled">
+                        To Goat Arena! <br> <small>(Wipes existing save)</small>
+                    </button>
+
+                    <button id="race-home">
+                        Click me to return home
+                    </button>
+
+                    
+                </div>
+                
+                <div id="race-interface">
+                    <div id="race-background">
+
+                    </div>
+                    <div id="race-foreground">
+
+                    </div>
+                    
+                    <img class="race-player" id="race-player-you" src="assets/goat/goat.png">
+                    <img class="race-player" id="race-player-other" src="assets/goat/goat.png">
+                </div>
+                <div id="race-bottom-bar">
+                    <div id="ready-indicator">
+                        <img src="./assets/ready-states/ready-state-0.png">
+                    </div>
+                    <div id="race-stats">
+                        <div id="race-stats-you">
+                            <h3>You</h3>
+                            <h2>1</h2>
+                        </div>
+                        <div id="race-volume-container">
+                            <p id="race-volume-name-indicator">Volume: <span>A tad bit quiet</span></p>
+                            <div id="race-volume-bar">
+                                <div class="race-stats-volume" id="race-stats-volume-1"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-2"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-3"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-4"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-5"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-6"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-7"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-8"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-9"></div>
+                                <div class="race-stats-volume" id="race-stats-volume-10"></div>
+                            </div>
+                            <p id="race-kaboom-indicator">Kabooms Left: <span class="kaboom">1</span> (Press Shift, +50% speed for 5s)</p>
+                        </div>
+                        
+                        <div id="race-stats-other">
+                            <h3>Opponent</h3>
+                            <h2>1</h2>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </main>
+        <script type="module" src="./scripts/rendering.js"></script>
+        <script type="module" src="./scripts/race.js"></script>
+        <script type="module" src="./scripts/backend-connect.js"></script>
+
+    </body>
+</html>
