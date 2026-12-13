@@ -49,7 +49,7 @@ async function initialize(){
 
 }
 
-async function getSavedRaces(){
+export async function getSavedRaces(){
     fetch(`${getBackendURL()}/get_saved_race/`, {
          method: "POST", 
          headers: {"Content-type": "application/json"},

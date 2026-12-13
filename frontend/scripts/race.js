@@ -1,7 +1,7 @@
 import { loadRaceVisual, beginRaceVisual, updateRaceVisual, updateNoiseBar, beginRaceCountdownVisual, generateRaceResult, beginKaboomVisual, endKaboomVisual, reportNotice } from "./rendering.js";
 import { getBotOpponent, getBots } from "./bots.js";
 import { getBotDataStepSize, getFriction, getKaboomTime, getRaceLength, getRaceUpdateTime } from "./config.js";
-import { getRandomOpponent, setStateVariables } from "./backend-connect.js";
+import { getRandomOpponent, getSavedRaces, setStateVariables } from "./backend-connect.js";
 
 const opponent_confirm = document.querySelector("#opponent-selector-confirm");
 const bots = getBots();
@@ -170,6 +170,7 @@ function updatePlayerSimulation(){
         simulation = false;
         generateRaceResult(player_position, bot_position, race_timer, true);
         setTimeout(resetRace, 100);
+        getSavedRaces();
 
     }
 }
@@ -184,6 +185,7 @@ function updateBotSimulation(){
         simulation = false;
         generateRaceResult(player_position, bot_position, race_timer, true);
         setTimeout(resetRace, 100);
+        getSavedRaces();
 
     }
 }
