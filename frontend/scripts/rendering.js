@@ -103,10 +103,13 @@ const ready_beep = new Audio("./assets/ready-states/ready.mp3");
 const go_beep = new Audio("./assets/ready-states/go.mp3");
 const select_click = new Audio("./assets/opponents/opponent_select.mp3");
 const deselect_click = new Audio("./assets/opponents/opponent_deselect.mp3");
-
 const loading_music = new Audio("./assets/background.wav");
+const win_sfx = new Audio("./assets/goat/win-sfx.wav");
 loading_music.loop = true;
 loading_music.volume = 0.07
+
+ready_beep.volume = 0.25;
+go_beep.volume = 0.25;
 
 
 function choice(arr){
@@ -386,6 +389,7 @@ export function generateRaceResult(player_distance, bot_distance, start_time, si
 
     }
     else{
+        win_sfx.play();
         race_result_image.src = "./assets/goat/win-goat.png";
         race_result.textContent = "Win!";
         race_slogan.textContent = choice(slogan_win_text);

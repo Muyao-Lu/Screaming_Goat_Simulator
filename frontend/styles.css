@@ -523,6 +523,8 @@ hr{
     box-sizing: border-box;
     display: none;
     animation-fill-mode: forwards;
+    overflow: auto;
+    scrollbar-width: none;
     
 }
 
