@@ -98,7 +98,7 @@ def set_saved_race(user_race_info: UserRaceModel):
 
     print(user_position, length, race_time, seconds_elapsed)
 
-    if (abs(user_position - length)/length < 0.03) and (abs(race_time - seconds_elapsed)/seconds_elapsed < 0.03):
+    if (abs(user_position - length)/length < 0.03) and (race_time >= seconds_elapsed): # Race + Graphics should be slower than theoretical maximum
         print("hi")
         (supabase_client
          .table("racing_speeds")
