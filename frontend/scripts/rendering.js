@@ -106,10 +106,12 @@ const deselect_click = new Audio("./assets/opponents/opponent_deselect.mp3");
 const loading_music = new Audio("./assets/background.wav");
 const win_sfx = new Audio("./assets/goat/win-sfx.wav");
 loading_music.loop = true;
-loading_music.volume = 0.07
+loading_music.volume = 0.3;
 
 ready_beep.volume = 0.25;
 go_beep.volume = 0.25;
+select_click.volume = 0.25;
+deselect_click.volume = 0.25;
 
 
 function choice(arr){

@@ -686,6 +686,7 @@ button:hover{
     top: 20vh;
     box-sizing: border-box;
     display: none;
+    z-index: 200;
 }
 
 #player-statistics.active{

@@ -94,6 +94,7 @@ async function saveRace(){
                 saved_race = last_race;
                 saved_race_time = last_race_time;
                 confirmSave();
+                loadStatistics(saved_race["saved_race_duration"], saved_race["saved_race_rating"][1], saved_race["saved_race_rating"][0]);
                 // Credit: https://stackoverflow.com/questions/19407305/how-to-show-only-hours-and-minutes-from-javascript-date-tolocaletimestring
                 updateMultiplayerBotProfile(saved_race_time, (new Date()).toLocaleDateString(navigator.language, {year: "numeric", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}));
             }
